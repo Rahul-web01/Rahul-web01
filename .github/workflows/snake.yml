@@ -2,7 +2,7 @@ name: Generate contribution snake
 
 on:
   schedule:
-    - cron: "0 0 * * *"   # once a day
+    - cron: "17 */3 * * *"  # every 3 hours, so the graph stays close to real time
   workflow_dispatch:       # lets you run it manually from the Actions tab
   push:
     branches: [main]
