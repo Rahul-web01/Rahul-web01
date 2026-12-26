@@ -26,14 +26,14 @@
 
 ## 👨‍💻 About Me
 
-I'm a **Software Engineer** focused on backend development. I build REST APIs, event-driven microservices and full-stack web apps with **Java, Spring Boot and Apache Kafka**, and I ship them live on Render and Vercel.
+I'm a **Software Engineer** focused on backend development. I build REST APIs, event-driven microservices and full-stack web apps with **Java, Spring Boot and Apache Kafka**, and I ship them live on Render and Vercel. Lately I've been building **hybrid-search RAG** and **automated AI pipelines**, with tests, CI and measured results.
 
 <table>
 <tr>
-<td align="center" width="25%"><h3>6</h3><sub>Projects on GitHub, 4 with live demos</sub></td>
+<td align="center" width="25%"><h3>7</h3><sub>Projects on GitHub, 4 with live demos</sub></td>
 <td align="center" width="25%"><h3>800+</h3><sub>Study files searchable inside ScholarSpace</sub></td>
 <td align="center" width="25%"><h3>JPMC</h3><sub>Software Engineering Job Simulation — Kafka microservice</sub></td>
-<td align="center" width="25%"><h3>2×</h3><sub>HackerRank certified — SQL (Advanced) & Java</sub></td>
+<td align="center" width="25%"><h3>89+</h3><sub>YouTube Shorts made by YT Clipper</sub></td>
 </tr>
 </table>
 
@@ -42,7 +42,9 @@ I'm a **Software Engineer** focused on backend development. I build REST APIs, e
 - 🏗️ **Backend architecture** — clean, layered REST APIs and MVC systems
 - ⚡ **Event-driven systems** — Kafka messaging and microservice communication
 - 🗄️ **Database design** — 3NF schemas, indexing, and query tuning
-- 🔐 **Security & reliability** — RBAC, data integrity, and fault-tolerant API calls
+- 🔎 **Search & RAG** — hybrid BM25 + embedding retrieval, cited LLM answers, evaluation (MRR, precision@10)
+- 🤖 **AI pipelines** — Whisper, FFmpeg and LLMs with retries, caching and parallel processing
+- 🔐 **Security & reliability** — RBAC, data integrity, retries with backoff, and CI on every push
 - 🧠 **Fundamentals** — strong grounding in DSA and OOP
 
 ---
@@ -51,7 +53,7 @@ I'm a **Software Engineer** focused on backend development. I build REST APIs, e
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=java,spring,kafka,mysql,sqlite,python,ts,js,react,tailwind,docker,githubactions,vercel,aws,linux,git,maven,idea,postman,figma&perline=10" alt="Tech stack icons" />
+<img src="https://skillicons.dev/icons?i=java,spring,kafka,postgres,mysql,sqlite,python,ts,js,react,tailwind,docker,githubactions,vercel,aws,linux,git,maven,idea,postman,figma&perline=11" alt="Tech stack icons" />
 
 </div>
 
@@ -62,11 +64,11 @@ I'm a **Software Engineer** focused on backend development. I build REST APIs, e
 | **Languages** | Java, JavaScript, TypeScript, Python, SQL |
 | **Backend** | Spring Boot, Spring MVC, Spring Security, Spring Data JPA, Hibernate, Thymeleaf |
 | **Messaging & Architecture** | Apache Kafka, Microservices, Event-Driven Architecture, REST APIs |
-| **Databases & Search** | MySQL, TiDB Cloud, H2, SQLite FTS5 (BM25 full-text search) |
+| **Databases & Search** | PostgreSQL (pgvector), MySQL, TiDB Cloud, SQLite FTS5, Flyway, hybrid search (BM25 + embeddings) |
 | **Frontend** | React, Vite, Tailwind CSS, Framer Motion |
-| **Automation & AI** | Playwright, Ollama (local LLMs) |
-| **Testing & Tools** | JUnit 5, Mockito, Postman, IntelliJ IDEA, Git, Maven |
-| **Cloud & DevOps** | Docker, Render, Vercel, GitHub Actions, Linux |
+| **Automation & AI** | RAG, embeddings, Whisper, FFmpeg, LLM APIs (Groq, Gemini), Ollama, Playwright |
+| **Testing & Tools** | JUnit 5, Mockito, Testcontainers, pytest, Micrometer, Postman, Git, Maven |
+| **Cloud & DevOps** | Docker, Docker Compose, GitHub Actions (CI, scheduled pipelines), Render, Vercel, Linux |
 
 ---
 
@@ -77,24 +79,59 @@ I'm a **Software Engineer** focused on backend development. I build REST APIs, e
 <td width="50%" valign="top">
 
 ### 🤖 [JobPilot](https://github.com/Rahul-web01/job-pilot)
-**Free, private AI job-search assistant**
+**AI job-search assistant**
+<br/><sub>Nov – Dec 2026</sub>
 
-- Finds jobs from Greenhouse, Lever and Remotive and **scores** each one 0–100 against your skills
-- Tailors a resume summary and cover letter per job with a **local LLM (Ollama)**, exported as PDFs
-- **Auto-fills** application forms in Chrome with **Playwright**; you review and press Submit
+- Pulls jobs from **18+ sources** in parallel on **Java 21 virtual threads**, with timeouts and retries with backoff (507 jobs in one search)
+- Keyword, embedding and hybrid **ranking strategies**, each scored by **precision@10**; local LLM (Ollama) tailors resumes
+- **115 tests** in GitHub Actions CI with Testcontainers PostgreSQL, Flyway migrations and Micrometer metrics
 
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Java](https://img.shields.io/badge/Java_21-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![Ollama](https://img.shields.io/badge/Ollama-000000?style=flat-square)
-![H2](https://img.shields.io/badge/H2-1F6FEB?style=flat-square)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+
+</td>
+<td width="50%" valign="top">
+
+### 🎬 [YT Clipper](https://github.com/Rahul-web01/yt-clipper)
+**Automated YouTube Shorts pipeline**
+<br/><sub>Dec 2026</sub>
+
+- Whisper transcription, LLM highlight picking (Groq → Gemini fallback) and FFmpeg captioned clips: **89+ Shorts across 4 channels**
+- **2.1x faster** parallel rendering, **31% faster** transcription and **98% less disk** with caching and cleanup
+- Job database with per-stage retries and alerts, a strategy dashboard, and **22 pytest tests** in CI
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![FFmpeg](https://img.shields.io/badge/FFmpeg-007808?style=flat-square&logo=ffmpeg&logoColor=white)
+![Whisper](https://img.shields.io/badge/Whisper-412991?style=flat-square)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 📚 [ScholarSpace](https://github.com/Rahul-web01/Scholarspace-main) · [Live](https://scholarspace-main.vercel.app)
+**Study hub with hybrid search (RAG)**
+<br/><sub>Aug 2025 – Dec 2026</sub>
+
+- **800+ files across 130+ subjects**; a nightly GitHub Actions pipeline reads **13,800+ scanned pages** with offline OCR
+- Hybrid **BM25 + embedding** search with **cited LLM answers**: top-5 accuracy **94% → 100%**, MRR **0.77 → 0.82**
+- **Spring Boot + pgvector** search API; 49 pytest and 25 JUnit tests in CI
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![pgvector](https://img.shields.io/badge/PostgreSQL_+_pgvector-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 
 </td>
 <td width="50%" valign="top">
 
 ### 🏦 [Midas Core](https://github.com/Rahul-web01/midas-core)
 **Kafka transaction-processing microservice**
-<br/><sub>JPMorgan Chase SWE Job Simulation (Forage) · Jul 2026</sub>
+<br/><sub>JPMorgan Chase SWE Job Simulation (Forage) · Jun 2026</sub>
 
 - Consumes transactions from a **Kafka** topic and validates sender, recipient and balance
 - Updates both balances and records the transaction in one `@Transactional` method with **Spring Data JPA**
@@ -108,21 +145,6 @@ I'm a **Software Engineer** focused on backend development. I build REST APIs, e
 </td>
 </tr>
 <tr>
-<td width="50%" valign="top">
-
-### 📚 [ScholarSpace](https://github.com/Rahul-web01/Scholarspace-main) · [Live](https://scholarspace-main.vercel.app)
-**Free study-material hub with search inside every file**
-
-- **800+ notes and papers across 120+ subjects**, organised by college, course and year
-- Full-text search with **SQLite FTS5 + BM25** ranking; scanned pages made searchable with offline OCR
-- A nightly **GitHub Actions** job picks up new files and rebuilds the search index
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
-
-</td>
 <td width="50%" valign="top">
 
 ### 👔 [Employee Management System](https://github.com/Rahul-web01/Employee-Management-System) · [Live](https://employee-management-system-yuzi.onrender.com)
@@ -140,8 +162,6 @@ I'm a **Software Engineer** focused on backend development. I build REST APIs, e
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 ### 💱 [Currency Converter](https://github.com/Rahul-web01/Currency-Exchange-App) · [Live](https://currency-exchange-app-rahuls-projects-98687e81.vercel.app/)
@@ -157,7 +177,9 @@ I'm a **Software Engineer** focused on backend development. I build REST APIs, e
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 
 </td>
-<td width="50%" valign="top">
+</tr>
+<tr>
+<td colspan="2" valign="top">
 
 ### 🌐 [Portfolio](https://github.com/Rahul-web01/Rahul-s-Professional-Portfolio) · [Live](https://rahul-s-professional-portfolio.vercel.app/)
 **My developer portfolio**
@@ -218,6 +240,8 @@ flowchart TD
 
 **🎖️ Certifications**
 
+- Forward Program — McKinsey.org (Dec 2026)
+- Generative AI Essentials — TCS iON
 - SQL (Advanced) — HackerRank
 - Java (Basic) — HackerRank
 - Software Engineering Job Simulation — JPMorgan Chase (Forage)
@@ -230,7 +254,8 @@ flowchart TD
 
 **🏅 Competitions**
 
-- **Zomathon** — Data hackathon by Coding Ninjas × Zomato; data analytics on a real business case
+- **Zomathon** — Reached Round 3 of the data hackathon by Coding Ninjas × Zomato
+- **600+ DSA problems** solved
 - **NationBuilding Case Study Competition 2026** — Unstop
 - **AINCAT 2026** — Naukri Campus
 
