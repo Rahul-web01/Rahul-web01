@@ -4,7 +4,7 @@
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:1F6FEB,100:6C3FC5&height=180&section=header&text=Rahul%20Singh&fontSize=48&fontColor=FFFFFF&fontAlignY=38&desc=Java%20Backend%20Engineer%20%E2%80%A2%20Spring%20Boot%20%E2%80%A2%20Apache%20Kafka&descSize=16&descAlignY=60" width="100%" alt="Rahul Singh" />
 
 <a href="https://github.com/Rahul-web01">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=1F6FEB&center=true&vCenter=true&width=700&lines=Building+scalable%2C+fault-tolerant+backends;Event-driven+microservices+with+Kafka;REST+APIs+%E2%80%A2+Spring+Boot+%E2%80%A2+MySQL;Open+to+Software+Engineering+roles" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=1F6FEB&center=true&vCenter=true&width=700&lines=Building+scalable%2C+fault-tolerant+backends;Event-driven+microservices+with+Kafka;Serverless+apps+on+AWS;REST+APIs+%E2%80%A2+Spring+Boot+%E2%80%A2+MySQL;Open+to+Software+Engineering+roles" alt="Typing SVG" />
 </a>
 
 <p>
@@ -26,11 +26,11 @@
 
 ## 👨‍💻 About Me
 
-I'm a **Software Engineer** focused on backend development. I build REST APIs, event-driven microservices and full-stack web apps with **Java, Spring Boot and Apache Kafka**, and I ship them live on Render and Vercel. Lately I've been building **hybrid-search RAG** and **automated AI pipelines**, with tests, CI and measured results.
+I'm a **Software Engineer** focused on backend development. I build REST APIs, event-driven microservices and full-stack web apps with **Java, Spring Boot and Apache Kafka**, and I ship them live on **AWS (serverless)**, Render and Vercel. Lately I've been building **hybrid-search RAG** and **automated AI pipelines**, with tests, CI and measured results.
 
 <table>
 <tr>
-<td align="center" width="25%"><h3>7</h3><sub>Projects on GitHub, 4 with live demos</sub></td>
+<td align="center" width="25%"><h3>9</h3><sub>Projects on GitHub, 5 with live demos</sub></td>
 <td align="center" width="25%"><h3>800+</h3><sub>Study files searchable inside ScholarSpace</sub></td>
 <td align="center" width="25%"><h3>JPMC</h3><sub>Software Engineering Job Simulation — Kafka microservice</sub></td>
 <td align="center" width="25%"><h3>89+</h3><sub>YouTube Shorts made by YT Clipper</sub></td>
@@ -41,6 +41,7 @@ I'm a **Software Engineer** focused on backend development. I build REST APIs, e
 
 - 🏗️ **Backend architecture** — clean, layered REST APIs and MVC systems
 - ⚡ **Event-driven systems** — Kafka messaging and microservice communication
+- ☁️ **Cloud & serverless** — AWS Lambda, S3 presigned URLs, DynamoDB, Cognito and least-privilege IAM
 - 🗄️ **Database design** — 3NF schemas, indexing, and query tuning
 - 🔎 **Search & RAG** — hybrid BM25 + embedding retrieval, cited LLM answers, evaluation (MRR, precision@10)
 - 🤖 **AI pipelines** — Whisper, FFmpeg and LLMs with retries, caching and parallel processing
@@ -68,13 +69,48 @@ I'm a **Software Engineer** focused on backend development. I build REST APIs, e
 | **Frontend** | React, Vite, Tailwind CSS, Framer Motion |
 | **Automation & AI** | RAG, embeddings, Whisper, FFmpeg, LLM APIs (Groq, Gemini), Ollama, Playwright |
 | **Testing & Tools** | JUnit 5, Mockito, Testcontainers, pytest, Micrometer, Postman, Git, Maven |
-| **Cloud & DevOps** | Docker, Docker Compose, GitHub Actions (CI, scheduled pipelines), Render, Vercel, Linux |
+| **Cloud & DevOps** | AWS (Lambda, S3, DynamoDB, Cognito, IAM, EC2, CloudWatch), Docker, Docker Compose, GitHub Actions (CI, scheduled pipelines), Render, Vercel, Linux |
 
 ---
 
 ## 🚀 Featured Projects
 
 <table>
+<tr>
+<td width="50%" valign="top">
+
+### ☁️ [Cloud Drive](https://github.com/Rahul-web01/cloud-drive) · [Live](https://so7jp4r4ecuegwircd3ryyz5te0ivbfk.lambda-url.ap-south-1.on.aws/)
+**Serverless cloud file storage on AWS**
+<br/><sub>Jan 2027</sub>
+
+- Google-Drive-style app: folders, rename/move, trash/restore and search, with **direct-to-S3 uploads via 5-minute presigned URLs**
+- **Cognito JWT** auth with per-user isolation in **DynamoDB**; upload commit verified with S3 `HeadObject`
+- Moved from EC2 to **AWS Lambda** with no logic changes: hosting **~$12 → ~$0/month**, multi-AZ by default
+
+![AWS Lambda](https://img.shields.io/badge/AWS_Lambda-FF9900?style=flat-square&logo=awslambda&logoColor=white)
+![Amazon S3](https://img.shields.io/badge/Amazon_S3-569A31?style=flat-square&logo=amazons3&logoColor=white)
+![DynamoDB](https://img.shields.io/badge/DynamoDB-4053D6?style=flat-square&logo=amazondynamodb&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
+
+</td>
+<td width="50%" valign="top">
+
+### 🔁 [Order Saga](https://github.com/Rahul-web01/order-saga)
+**Fault-tolerant Kafka microservices**
+<br/><sub>Dec 2026</sub>
+
+- 4 Spring Boot services (Order, Inventory, Payment, Notification) with an orchestrated **Saga** and the **Transactional Outbox** pattern
+- Idempotent consumers, retries with backoff and dead-letter topics; **14 Testcontainers tests** in CI
+- **10,000-order chaos run** with a service killed mid-run: **zero lost, zero duplicated orders**
+
+![Java](https://img.shields.io/badge/Java_21-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![Kafka](https://img.shields.io/badge/Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+
+</td>
+</tr>
 <tr>
 <td width="50%" valign="top">
 
